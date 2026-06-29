@@ -1,0 +1,662 @@
+/* ==========================================================================
+   1. СБРОС СТИЛЕЙ И ПЕРЕМЕННЫЕ (CSS VARIABLES)
+   ========================================================================== */
+:root {
+    --color-black: #0F0E0E; /* Глубокий премиальный черный */
+    --color-white: #ffffff;
+    --color-gold: #c5a880;  /* Изысканное приглушенное золото */
+    --color-cream: #FDFBF7; /* Нюдовый молочный оттенок */
+    --color-gray: rgba(255, 255, 255, 0.85);
+    
+    --font-serif: 'Cormorant Garamond', serif;
+    --font-sans: 'Inter', sans-serif;
+    
+    --transition-smooth: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    --transition-fast: all 0.3s ease;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--color-black);
+    color: var(--color-white);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition-fast);
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ==========================================================================
+   2. БЕГУЩАЯ СТРОКА (ANNOUNCEMENT TICKER)
+   ========================================================================== */
+.ticker-wrapper {
+    background-color: var(--color-black);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 10px 0;
+    position: relative;
+    z-index: 10;
+}
+
+.ticker-track {
+    display: inline-flex;
+    animation: ticker 30s linear infinite;
+}
+
+.ticker-item {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.ticker-item::after {
+    content: "•";
+    color: var(--color-gold);
+    margin-left: 80px;
+}
+
+@keyframes ticker {
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-50%, 0, 0); }
+}
+
+/* ==========================================================================
+   3. ШАПКА САЙТА С ВЫПАДАЮЩИМ МЕНЮ (HEADER)
+   ========================================================================== */
+.site-header {
+    position: absolute;
+    top: 37px;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 20px 24px;
+    /* Мягкий темный градиент на самом верху шапки для идеального контраста */
+    background: linear-gradient(to bottom, rgba(15, 14, 14, 0.4) 0%, transparent 100%);
+}
+
+.site-header-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    font-weight: 300;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-white);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.logo span {
+    color: var(--color-gold);
+    font-size: 18px;
+}
+
+/* Десктопное меню */
+.nav-menu {
+    display: none;
+}
+
+.nav-list {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.nav-item {
+    position: relative;
+}
+
+.nav-link {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-gray);
+    padding: 10px 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.nav-link:hover, .nav-item:hover .nav-link {
+    color: var(--color-white);
+}
+
+/* Выпадающее меню (Pure CSS Dropdown) */
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(15px);
+    background: rgba(15, 14, 14, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 20px;
+    width: 220px;
+    border-radius: 8px;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition-smooth);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+}
+
+.nav-item:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+.dropdown-link {
+    display: block;
+    font-size: 12px;
+    color: var(--color-gray);
+    padding: 8px 0;
+    letter-spacing: 0.05em;
+}
+
+.dropdown-link:hover {
+    color: var(--color-gold);
+    transform: translateX(5px);
+}
+
+/* Действия в шапке */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.action-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--color-white);
+    position: relative;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-fast);
+}
+
+.action-btn:hover {
+    color: var(--color-gold);
+    transform: translateY(-1px);
+}
+
+.badge {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    background-color: var(--color-gold);
+    color: var(--color-black);
+    font-size: 8px;
+    font-weight: 600;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mobile-menu-toggle {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.mobile-menu-toggle span {
+    display: block;
+    width: 22px;
+    height: 1.5px;
+    background-color: var(--color-white);
+}
+
+/* ==========================================================================
+   4. ГЕРОЙ-СЛАЙДЕР С МОУШЕНОМ (HERO CAROUSEL)
+   ========================================================================= */
+.hero-slider-wrapper {
+    position: relative;
+    height: 100vh;
+    min-height: 700px;
+    width: 100vw;
+    overflow: hidden;
+}
+
+/* Слайд (Базовое состояние) */
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    z-index: 1;
+    transition: opacity 1.2s cubic-bezier(0.25, 1, 0.5, 1), visibility 1.2s;
+    display: flex;
+    align-items: flex-end;
+    padding: 140px 24px 100px 24px;
+}
+
+/* Активный слайд */
+.slide.active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 2;
+}
+
+/* Фоновые картинки */
+.slide-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.slide-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    filter: brightness(0.75);
+    transform: scale(1.08);
+    transition: transform 12s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Запуск медленного зума при активации слайда */
+.slide.active .slide-bg img {
+    transform: scale(1.0);
+}
+
+.slide-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Эффект прожектора: */
+    background: radial-gradient(
+        circle at 45% 40%,
+        transparent 0%,
+        rgba(15, 14, 14, 0.2) 50%,
+        rgba(15, 14, 14, 0.75) 100%
+    );
+}
+
+/* Сетка контента */
+.slide-container {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+}
+
+/* Текст слайда */
+.slide-content {
+    max-width: 580px;
+}
+
+/* ==========================================================================
+   4. ГЕРОЙ-СЛАЙДЕР: МОДНАЯ АНИМАЦИЯ СЛОВ
+  /* --- ЗАГОЛОВОК (Контейнер) --- */
+.slide-title {
+    font-family: var(--font-serif);
+    font-size: clamp(38px, 7vw, 72px);
+    font-weight: 300;
+    line-height: 0.95; /* 1. УМЕНЬШИЛИ МЕЖСТРОЧНЫЙ ИНТЕРВАЛ (строки теперь близко и аккуратно) */
+    letter-spacing: -0.01em;
+    margin-bottom: 20px;
+    text-transform: none;
+    display: block;
+}
+
+/* --- НЕВИДИМАЯ КОРОБОЧКА-МАСКА ДЛЯ КАЖДОГО СЛОВА --- */
+.word-wrapper {
+    display: inline-block;
+    overflow: hidden; /* Скрывает слово, пока оно летит */
+    
+    /* 2. УБРАЛИ ГИГАНТСКИЙ ПОДВИСШИЙ ВЕРТИКАЛЬНЫЙ ОТСТУП БРАУЗЕРА */
+    vertical-align: top; 
+    
+    /* 3. СБЛИЗИЛИ СЛОВА ПО ГОРИЗОНТАЛИ (притянули их друг к другу) */
+    margin-right: -0.12em; 
+}
+
+/* --- НАСТРОЙКА КАЖДОГО СЛОВА ВНУТРИ СВОЕЙ МАСКИ --- */
+.slide-title .word {
+    display: inline-block;
+    opacity: 0;
+    transform: translateX(50px); /* Смещаем вправо за пределы видимости */
+    
+    /* Safe-карман для букв "в", "х" и т.д., чтобы они не резались */
+    padding-right: 0.15em; 
+    
+    /* Плавная физика движения */
+    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), 
+                opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    
+    transition-delay: calc(var(--word-index) * 0.08s + 0.15s);
+}
+
+/* --- ОПИСАНИЕ СЛАЙДА (Появится плавно следом) --- */
+.slide-subtitle {
+    font-size: clamp(14px, 2.5vw, 16px);
+    font-weight: 300;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 36px;
+    max-width: 480px;
+    
+    opacity: 0;
+    transform: translateY(20px);
+    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), 
+                opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: 0.55s;
+}
+
+/* --- КНОПКА (Появится в самом конце) --- */
+.slide .cta-btn {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), 
+                opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                background-color 0.3s, color 0.3s, box-shadow 0.3s;
+    transition-delay: 0.7s;
+}
+
+
+/* --- АКТИВАЦИЯ АНИМАЦИИ НА АКТИВНОМ СЛАЙДЕ --- */
+
+.slide.active .slide-title .word {
+    opacity: 1;
+    transform: translateX(0); /* Слово плавно встает на место */
+}
+
+.slide.active .slide-subtitle {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.slide.active .cta-btn {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- МГНОВЕННЫЙ СБРОС СТИЛЕЙ ПРИ СМЕНЕ СЛАЙДА --- */
+.slide:not(.active) .slide-title .word {
+    opacity: 0;
+    transform: translateX(50px);
+    transition: none !important;
+}
+
+.slide:not(.active) .slide-subtitle {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: none !important;
+}
+
+.slide:not(.active) .cta-btn {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: none !important;
+}
+/* Кнопка */
+.cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-white);
+    color: var(--color-black);
+    padding: 18px 40px;
+    border-radius: 40px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: 1px solid var(--color-white);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.cta-btn:hover {
+    background-color: transparent;
+    color: var(--color-white);
+    transform: translateY(-3px) !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+/* ==========================================================================
+   5. ИНТЕРАКТИВНАЯ КАРТОЧКА (FLOATING CARD)
+   ========================================================================== */
+.floating-product {
+    display: none; /* Скрыто на мобильных */
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 16px;
+    padding: 12px;
+    width: 320px;
+    align-items: center;
+    gap: 16px;
+    align-self: flex-end;
+    justify-self: end;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+    
+    /* Анимация появления */
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+    transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1), opacity 1s ease, background 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.slide.active .floating-product {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition-delay: 0.65s;
+}
+
+/* Hover состояние карточки */
+.floating-product:hover {
+    transform: translateY(-8px) scale(1.02) !important;
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.22);
+    box-shadow: 0 35px 70px rgba(0, 0, 0, 0.5);
+}
+
+.fp-image-container {
+    width: 76px;
+    height: 96px;
+    border-radius: 8px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.fp-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.floating-product:hover .fp-image-container img {
+    transform: scale(1.1);
+}
+
+.fp-details {
+    flex-grow: 1;
+}
+
+.fp-tag {
+    font-size: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--color-gold);
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.fp-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-white);
+    margin-bottom: 6px;
+    line-height: 1.4;
+}
+
+.fp-price {
+    font-size: 12px;
+    color: var(--color-gold);
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.fp-link {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: rgba(255, 255, 255, 0.5);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.fp-link svg {
+    transition: transform 0.3s ease;
+}
+
+.floating-product:hover .fp-link {
+    color: var(--color-white);
+}
+
+.floating-product:hover .fp-link svg {
+    transform: translateX(4px);
+}
+
+/* ==========================================================================
+   6. ИНДИКАТОРЫ СЛАЙДЕРА (PAGINATION CONTROLS)
+   ========================================================================== */
+.slider-controls {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 16px;
+    z-index: 10;
+}
+
+.slider-dot {
+    width: 45px;
+    height: 2px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: background-color 0.3s;
+}
+
+.slider-dot::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-gold);
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
+/* Заполнение полосы прогресса у активного слайда */
+.slider-dot.active::before {
+    transform: scaleX(1);
+    transition: transform 6s linear; /* Время показа одного слайда - 6 сек */
+}
+
+/* Сброс прогресса при неактивности */
+.slider-dot:not(.active)::before {
+    transform: scaleX(0);
+    transition: none;
+}
+
+/* ==========================================================================
+   7. АДАПТИВНОСТЬ (MEDIA QUERIES)
+   ========================================================================== */
+@media (min-width: 768px) {
+    .site-header {
+        padding: 24px 40px;
+    }
+    .slide {
+        padding: 160px 40px 100px 40px;
+    }
+    .floating-product {
+        display: flex; /* Показываем карточку товара */
+    }
+    .slide-container {
+        grid-template-columns: 1.2fr 0.8fr;
+        align-items: flex-end;
+    }
+}
+
+@media (min-width: 1024px) {
+    .site-header {
+        padding: 28px 80px;
+    }
+    .slide {
+        padding: 180px 80px 100px 80px;
+    }
+    .nav-menu {
+        display: block;
+    }
+    .mobile-menu-toggle {
+        display: none;
+    }
+}

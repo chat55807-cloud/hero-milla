@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MILLA — Premium Lingerie</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 1. БЕГУЩАЯ СТРОКА (CSS TICKER) -->
+    <div class="ticker-wrapper">
+        <div class="ticker-track">
+            <span class="ticker-item">НОВАЯ КОЛЛЕКЦИЯ БЕЛЬЯ УЖЕ В ПРОДАЖЕ</span>
+            <span class="ticker-item">ПОЭЗИЯ ЧУВСТВЕННОСТИ</span>
+            <span class="ticker-item">ИЗЫСКАННОЕ КРУЖЕВО И ОРГАНИЧЕСКИЙ ШЕЛК</span>
+            <span class="ticker-item">БЕСПЛАТНАЯ ДОСТАВКА ПО РОССИИ</span>
+            <!-- Дублируем для плавного зацикливания -->
+            <span class="ticker-item">НОВАЯ КОЛЛЕКЦИЯ БЕЛЬЯ УЖЕ В ПРОДАЖЕ</span>
+            <span class="ticker-item">ПОЭЗИЯ ЧУВСТВЕННОСТИ</span>
+            <span class="ticker-item">ИЗЫСКАННОЕ КРУЖЕВО И ОРГАНИЧЕСКИЙ ШЕЛК</span>
+            <span class="ticker-item">БЕСПЛАТНАЯ ДОСТАВКА ПО РОССИИ</span>
+        </div>
+    </div>
+
+    <!-- 2. ХЕДЕР С CSS ВЫПАДАЮЩИМ МЕНЮ (HEADER) -->
+    <header class="site-header">
+        <div class="site-header-inner">
+            
+            <a href="#" class="logo">
+                MILLA <span>*</span>
+            </a>
+
+            <!-- Навигация с выпадающим списком -->
+            <nav class="nav-menu">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            Магазин
+                            <svg width="8" height="5" viewBox="0 0 8 5" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M1 1L4 4L7 1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </a>
+                        <!-- Выпадающее меню -->
+                        <div class="dropdown-menu">
+                            <a href="#" class="dropdown-link">Нижнее белье</a>
+                            <a href="#" class="dropdown-link">Новые поступления</a>
+                            <a href="#" class="dropdown-link">Кружевные боди</a>
+                            <a href="#" class="dropdown-link">Шелковые комплекты</a>
+                            <a href="#" class="dropdown-link">Свадебная коллекция</a>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a href="#" class="nav-link">Российские бренды</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link">Калькулятор размера</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link">Контакты</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button class="action-btn" aria-label="Поиск">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+
+                <button class="action-btn" aria-label="Кабинет">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </button>
+
+                <button class="action-btn" aria-label="Избранное">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                    <span class="badge">0</span>
+                </button>
+
+                <button class="action-btn" aria-label="Корзина">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                    <span class="badge">2</span>
+                </button>
+
+                <button class="mobile-menu-toggle" aria-label="Открыть меню">
+                    <span></span>
+                    <span style="margin-top: 5px;"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. ГЕРОЙ-СЛАЙДЕР С МОУШЕНОМ -->
+    <main>
+        <div class="hero-slider-wrapper">
+
+            <!-- СЛАЙД 1 -->
+            <div class="slide active">
+                <div class="slide-bg">
+                    <picture>
+                        <!-- Если экран телефона меньше 768px, показываем вертикальное фото -->
+                        <source media="(max-width: 767px)" srcset="slide1-mobile.jpg">
+                        <!-- На больших экранах показываем горизонтальное фото -->
+                        <img src="slide1-desktop.jpg" alt="Seductive Elegance">
+                    </picture>
+                    <div class="slide-overlay"></div>
+                </div>
+                <div class="slide-container">
+                    <div class="slide-content">
+                        <h1 class="slide-title animate-words">Поэзия<br>кружева</h1>
+                        <p class="slide-subtitle">Коллекция, созданная с учетом вашего силуэта, сочетает в себе нежное французское кружево и органический шелк.</p>
+                        <a href="#" class="cta-btn">Исследовать стиль</a>
+                    </div>
+                    
+                    <!-- Парящая карточка для Слайда 1 -->
+                    <div class="floating-product">
+                        <div class="fp-image-container">
+                            <img src="floating1.png" alt="Кружевной кардиган">
+                        </div>
+                        <div class="fp-details">
+                            <div class="fp-tag">Лидер продаж</div>
+                            <h3 class="fp-title">Кружевной кардиган</h3>
+                            <div class="fp-price">9 500 руб</div>
+                            <span class="fp-link">
+                                Купить сейчас
+                                <svg width="12" height="8" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M1 4H11M11 4L8 1M11 4L8 7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                                </svg>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- СЛАЙД 2 -->
+            <div class="slide">
+                <div class="slide-bg">
+                    <picture>
+                        <source media="(max-width: 767px)" srcset="slide2-mobile.jpg">
+                        <!-- На больших экранах показываем горизонтальное фото -->
+                        <img src="slide2-desktop.jpg" alt="Seductive Elegance">
+                    </picture>
+                    <div class="slide-overlay"></div>
+                </div>
+                <div class="slide-container">
+                    <div class="slide-content">
+                        <h1 class="slide-title animate-words">Для особых<br>моментов</h1>
+                        <p class="slide-subtitle">Придайте уверенности в себе с помощью наших шелковых комплектов лимитированного выпуска.</p>
+                        <a href="#" class="cta-btn">Посмотреть коллекцию</a>
+                    </div>
+
+                    <!-- Парящая карточка для Слайда 2 -->
+                    <div class="floating-product">
+                        <div class="fp-image-container">
+                            <img src="floating2.png" alt="Кружевной боди">
+                        </div>
+                        <div class="fp-details">
+                            <div class="fp-tag">Лидер продаж</div>
+                            <h3 class="fp-title">Кружевной боди</h3>
+                            <div class="fp-price">14 500 руб</div>
+                            <span class="fp-link">
+                                Купить сейчас
+                                <svg width="12" height="8" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M1 4H11M11 4L8 1M11 4L8 7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                                </svg>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- СЛАЙД 3 -->
+            <div class="slide">
+                <div class="slide-bg">
+                    <picture>
+                        <source media="(max-width: 767px)" srcset="slide3-mobile.jpg">
+                        <!-- На больших экранах показываем горизонтальное фото -->
+                        <img src="slide3-desktop.jpg" alt="Seductive Elegance">
+                    </picture>
+                    <div class="slide-overlay"></div>
+                </div>
+                <div class="slide-container">
+                    <div class="slide-content">
+                        <h1 class="slide-title animate-words">Легкость и<br>элегантность</h1>
+                        <p class="slide-subtitle">Ощутите роскошную легкость пижам из шелка на своем теле<br>Нежное, как вторая кожа</p>
+                        <a href="#" class="cta-btn">Открыть лучшее</a>
+                    </div>
+
+                    <!-- Парящая карточка для Слайда 3 -->
+                    <div class="floating-product">
+                        <div class="fp-image-container">
+                            <img src="floating3.png" alt="Embroidered Bra">
+                        </div>
+                        <div class="fp-details">
+                            <div class="fp-tag">Лидер продаж</div>
+                            <h3 class="fp-title">Шелковый халат</h3>
+                            <div class="fp-price">8 000 руб</div>
+                            <span class="fp-link">
+                                Купить сейчас
+                                <svg width="12" height="8" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M1 4H11M11 4L8 1M11 4L8 7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                                </svg>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ИНДИКАТОРЫ СЛАЙДЕРА -->
+            <div class="slider-controls">
+                <button class="slider-dot active" aria-label="Слайд 1"></button>
+                <button class="slider-dot" aria-label="Слайд 2"></button>
+                <button class="slider-dot" aria-label="Слайд 3"></button>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Подключаем внешний файл со скриптами JS -->
+    <script src="script.js"></script>
+</body>
+</html>
